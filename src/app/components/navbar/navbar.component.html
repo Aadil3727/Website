@@ -1,0 +1,81 @@
+<header class="navbar" [class.navbar--scrolled]="isScrolled()">
+  <div class="container navbar__inner">
+    <a href="#top" class="brand" (click)="closeMenu()" aria-label="Abad Nursery Home">
+      <span class="brand__logo-frame">
+        <img [src]="config.logo.lightSurfaceSrc" [alt]="config.logo.alt" class="brand__logo-img" />
+      </span>
+      <span class="brand__text">
+        <span class="brand__name">{{ config.brandName }}</span>
+        <span class="brand__sub">&amp; Farm Showcase</span>
+      </span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary Navigation">
+      @for (item of navLinks; track item.href) {
+        <a [href]="item.href" class="nav-links__item">{{ item.label }}</a>
+      }
+    </nav>
+
+    <div class="navbar__actions">
+      <a
+        [href]="config.social.instagramUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="social-pill"
+        [attr.aria-label]="'Follow @' + config.social.instagramHandle + ' on Instagram'"
+      >
+        <app-icon name="instagram" [size]="16" />
+        <span class="social-pill__label">&#64;{{ config.social.instagramHandle }}</span>
+      </a>
+
+      <a href="#visit" class="btn btn--primary navbar__cta">
+        <app-icon name="map-pin" [size]="15" />
+        <span>Visit Nursery</span>
+      </a>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        (click)="toggleMenu()"
+        [attr.aria-expanded]="isMenuOpen()"
+        aria-controls="mobile-nav-drawer"
+        aria-label="Toggle navigation menu"
+      >
+        <app-icon [name]="isMenuOpen() ? 'close' : 'menu'" [size]="22" />
+      </button>
+    </div>
+  </div>
+
+  @if (isMenuOpen()) {
+    <div id="mobile-nav-drawer" class="mobile-drawer">
+      <nav class="mobile-drawer__links" aria-label="Mobile Navigation">
+        @for (item of navLinks; track item.href) {
+          <a [href]="item.href" class="mobile-drawer__link" (click)="closeMenu()">
+            <span>{{ item.label }}</span>
+            <app-icon name="arrow-right" [size]="16" />
+          </a>
+        }
+      </nav>
+      <div class="mobile-drawer__socials">
+        <a
+          [href]="config.social.instagramUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--outline"
+        >
+          <app-icon name="instagram" [size]="16" />
+          <span>Instagram &#64;{{ config.social.instagramHandle }}</span>
+        </a>
+        <a
+          [href]="config.social.facebookUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--outline"
+        >
+          <app-icon name="facebook" [size]="16" />
+          <span>Facebook &#64;{{ config.social.facebookHandle }}</span>
+        </a>
+      </div>
+    </div>
+  }
+</header>

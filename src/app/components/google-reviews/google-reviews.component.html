@@ -1,0 +1,89 @@
+<section id="reviews" class="section section--alt reviews">
+  <div class="container">
+    <div class="reviews__top">
+      <div class="section-header">
+        <span class="eyebrow">
+          <app-icon name="google" [size]="14" />
+          <span>Customer Testimonials</span>
+        </span>
+        <h2 class="section-title">Loved by Local Gardeners on Google</h2>
+        <p class="section-subtitle">
+          Honest feedback from plant lovers who visited Abad Nursery &amp; Farm to pick plants in person.
+        </p>
+      </div>
+
+      <div class="google-badge">
+        <div class="google-badge__head">
+          <app-icon name="google" [size]="28" />
+          <div>
+            <div class="google-badge__score">
+              <strong>{{ config.visitInfo.googleRatingScore }}</strong>
+              <div class="google-badge__stars" aria-label="4.9 out of 5 stars">
+                @for (s of stars; track s) {
+                  <app-icon name="star" [size]="16" />
+                }
+              </div>
+            </div>
+            <span class="google-badge__label">{{ config.visitInfo.googleRatingLabel }}</span>
+          </div>
+        </div>
+
+        @if (config.visitInfo.googleReviewUrl) {
+          <a
+            [href]="config.visitInfo.googleReviewUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--outline google-badge__btn"
+          >
+            <span>Write a Google Review</span>
+            <app-icon name="external-link" [size]="14" />
+          </a>
+        } @else if (config.visitInfo.googleMapsUrl) {
+          <a
+            [href]="config.visitInfo.googleMapsUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--outline google-badge__btn"
+          >
+            <span>See on Google Maps</span>
+            <app-icon name="external-link" [size]="14" />
+          </a>
+        }
+      </div>
+    </div>
+
+    <div class="reviews__grid">
+      @for (review of reviews; track review.id) {
+        <article class="review-card">
+          <div class="review-card__head">
+            <div class="review-card__author">
+              <span class="review-card__avatar" [attr.data-tone]="review.avatarTone">
+                {{ review.initials }}
+              </span>
+              <div>
+                <h3 class="review-card__name">{{ review.reviewerName }}</h3>
+                <span class="review-card__time">{{ review.relativeTime }}</span>
+              </div>
+            </div>
+            <app-icon name="google" [size]="20" />
+          </div>
+
+          <div class="review-card__stars" [attr.aria-label]="review.rating + ' out of 5 stars'">
+            @for (s of stars; track s) {
+              <app-icon name="star" [size]="15" />
+            }
+          </div>
+
+          <p class="review-card__quote">“{{ review.comment }}”</p>
+
+          <div class="review-card__footer">
+            <span class="review-card__tag">
+              <app-icon name="leaf" [size]="13" />
+              <span>{{ review.plantBought }}</span>
+            </span>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

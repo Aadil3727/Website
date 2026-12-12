@@ -1,0 +1,61 @@
+<section id="plants" class="section catalog">
+  <div class="container">
+    <div class="catalog__header">
+      <div class="section-header">
+        <span class="eyebrow">
+          <app-icon name="leaf" [size]="14" />
+          <span>Plant Showcase (View Only)</span>
+        </span>
+        <h2 class="section-title">Seasonal Plants &amp; Farm Stock</h2>
+        <p class="section-subtitle">
+          Preview plant varieties, sunlight needs, and pot sizes available when you visit Abad Nursery offline.
+        </p>
+      </div>
+
+      <div class="catalog__search-wrap">
+        <app-icon name="search" [size]="17" />
+        <input
+          type="search"
+          class="catalog__search"
+          placeholder="Search rose, monstera, mango, soil..."
+          [ngModel]="catalog.searchQuery()"
+          (ngModelChange)="catalog.setSearchQuery($event)"
+          aria-label="Search nursery plants"
+        />
+      </div>
+    </div>
+
+    <div class="catalog__tabs" role="tablist" aria-label="Filter plants by category">
+      @for (tab of tabs; track tab.id) {
+        <button
+          type="button"
+          role="tab"
+          class="filter-tab"
+          [class.filter-tab--active]="catalog.activeCategory() === tab.id"
+          [attr.aria-selected]="catalog.activeCategory() === tab.id"
+          (click)="catalog.setCategory(tab.id)"
+        >
+          {{ tab.label }}
+        </button>
+      }
+    </div>
+
+    @if (catalog.filteredPlants().length > 0) {
+      <div class="catalog__grid">
+        @for (plant of catalog.filteredPlants(); track plant.id) {
+          <app-plant-card
+            [plant]="plant"
+            (inspectPlant)="catalog.openPlantDetails($event)"
+          />
+        }
+      </div>
+    } @else {
+      <div class="catalog__empty">
+        <p>No matching plants found for "{{ catalog.searchQuery() }}".</p>
+        <button type="button" class="btn btn--primary" (click)="resetFilters()">
+          Show All Nursery Plants
+        </button>
+      </div>
+    }
+  </div>
+</section>

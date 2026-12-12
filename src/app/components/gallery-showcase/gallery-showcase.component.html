@@ -1,0 +1,98 @@
+<section id="gallery" class="section section--alt gallery">
+  <div class="container">
+    <div class="gallery__header">
+      <div class="section-header">
+        <span class="eyebrow">
+          <app-icon name="camera" [size]="14" />
+          <span>Nursery &amp; Farm Gallery</span>
+        </span>
+        <h2 class="section-title">Inside Abad Nursery &amp; Farm</h2>
+        <p class="section-subtitle">
+          A glimpse across our rose beds, indoor shade houses, and open farm saplings.
+        </p>
+      </div>
+
+      @if (categories().length > 2) {
+        <div class="gallery__filters" role="tablist" aria-label="Filter gallery photos">
+          @for (cat of categories(); track cat) {
+            <button
+              type="button"
+              class="gallery-pill"
+              [class.gallery-pill--active]="activeCategory() === cat"
+              (click)="setCategory(cat)"
+            >
+              {{ cat }}
+            </button>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="gallery__grid">
+      @for (photo of visiblePhotos(); track photo.id; let i = $index) {
+        <button
+          type="button"
+          class="gallery-tile"
+          [class.gallery-tile--featured]="i === 0"
+          (click)="openLightbox(i)"
+          [attr.aria-label]="'View ' + photo.title + ' larger'"
+        >
+          <img [src]="photo.src" [alt]="photo.title" loading="lazy" />
+          <div class="gallery-tile__overlay">
+            <span class="gallery-tile__cat">{{ photo.category }}</span>
+            <strong class="gallery-tile__title">{{ photo.title }}</strong>
+          </div>
+        </button>
+      }
+    </div>
+  </div>
+
+  @if (activeLightboxPhoto(); as photo) {
+    <div
+      class="lightbox"
+      role="dialog"
+      aria-modal="true"
+      [attr.aria-label]="photo.title"
+      (click)="closeLightbox()"
+    >
+      <div class="lightbox__frame" (click)="$event.stopPropagation()">
+        <button
+          type="button"
+          class="lightbox__close"
+          aria-label="Close photo preview"
+          (click)="closeLightbox()"
+        >
+          <app-icon name="close" [size]="20" />
+        </button>
+
+        <button
+          type="button"
+          class="lightbox__nav lightbox__nav--prev"
+          aria-label="Previous photo"
+          (click)="prevPhoto()"
+        >
+          <app-icon name="chevron-left" [size]="22" />
+        </button>
+
+        <img [src]="photo.src" [alt]="photo.title" class="lightbox__img" />
+
+        <button
+          type="button"
+          class="lightbox__nav lightbox__nav--next"
+          aria-label="Next photo"
+          (click)="nextPhoto()"
+        >
+          <app-icon name="chevron-right" [size]="22" />
+        </button>
+
+        <div class="lightbox__caption">
+          <div>
+            <span class="lightbox__cat">{{ photo.category }}</span>
+            <h3>{{ photo.title }}</h3>
+            <p>{{ photo.caption }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</section>

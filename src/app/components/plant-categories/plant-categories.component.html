@@ -1,0 +1,40 @@
+<section id="categories" class="section section--alt categories">
+  <div class="container">
+    <div class="section-header section-header--centered">
+      <span class="eyebrow">
+        <app-icon name="sprout" [size]="14" />
+        <span>Curated Collections</span>
+      </span>
+      <h2 class="section-title">Explore What Grows Across Our Farm</h2>
+      <p class="section-subtitle">
+        Select any plant family below to filter our seasonal showcase and plan your nursery visit.
+      </p>
+    </div>
+
+    <div class="categories__grid">
+      @for (cat of categories(); track cat.id) {
+        <button
+          type="button"
+          class="category-card"
+          (click)="catalog.selectCategoryAndScroll(cat.id)"
+        >
+          <div class="category-card__media">
+            <img [src]="cat.image" [alt]="cat.title" loading="lazy" />
+            <span class="category-card__pill" [attr.data-accent]="cat.accentColor">
+              {{ cat.countLabel }}
+            </span>
+          </div>
+
+          <div class="category-card__body">
+            <h3 class="category-card__title">{{ cat.title }}</h3>
+            <p class="category-card__desc">{{ cat.subtitle }}</p>
+            <span class="category-card__cta">
+              <span>Browse varieties</span>
+              <app-icon name="arrow-right" [size]="15" />
+            </span>
+          </div>
+        </button>
+      }
+    </div>
+  </div>
+</section>

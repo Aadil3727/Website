@@ -1,0 +1,127 @@
+<section id="visit" class="section visit">
+  <div class="container">
+    <div class="visit-card">
+      <div class="visit-card__info">
+        <span class="eyebrow">
+          <app-icon name="map-pin" [size]="14" />
+          <span>Visit Us Offline</span>
+        </span>
+
+        <h2 class="section-title">Plan a Visit to {{ config.farmBannerName }}</h2>
+
+        <p class="visit-card__desc">
+          {{ config.visitInfo.directionsNote }}
+        </p>
+
+        <ul class="visit-card__perks">
+          @for (perk of visitPerks; track perk) {
+            <li>
+              <app-icon name="check" [size]="16" />
+              <span>{{ perk }}</span>
+            </li>
+          }
+        </ul>
+
+        <div class="visit-card__details">
+          <div class="detail-box">
+            <app-icon name="clock" [size]="18" />
+            <div>
+              <span>Nursery Visiting Hours</span>
+              <strong>{{ config.visitInfo.daysOpen }} • {{ config.visitInfo.hoursLabel }}</strong>
+            </div>
+          </div>
+
+          <div class="detail-box">
+            <app-icon name="map-pin" [size]="18" />
+            <div>
+              <span>Nursery Location</span>
+              <strong>{{ config.visitInfo.locationTitle }}</strong>
+            </div>
+          </div>
+
+          @if (config.visitInfo.phoneDisplay) {
+            <div class="detail-box">
+              <app-icon name="phone" [size]="18" />
+              <div>
+                <span>Phone Inquiry</span>
+                <strong>{{ config.visitInfo.phoneDisplay }}</strong>
+              </div>
+            </div>
+          }
+        </div>
+
+        <div class="visit-card__actions">
+          @if (config.visitInfo.googleMapsUrl) {
+            <a
+              [href]="config.visitInfo.googleMapsUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--primary"
+            >
+              <app-icon name="map-pin" [size]="16" />
+              <span>Open Google Maps Directions</span>
+            </a>
+          }
+
+          @if (whatsappHref) {
+            <a
+              [href]="whatsappHref"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--primary"
+            >
+              <app-icon name="message" [size]="16" />
+              <span>Message on WhatsApp</span>
+            </a>
+          }
+
+          @if (phoneHref) {
+            <a [href]="phoneHref" class="btn btn--outline">
+              <app-icon name="phone" [size]="16" />
+              <span>Call Nursery</span>
+            </a>
+          }
+
+          <a
+            [href]="config.social.instagramUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--rose"
+          >
+            <app-icon name="instagram" [size]="16" />
+            <span>DM &#64;{{ config.social.instagramHandle }}</span>
+          </a>
+
+          <a
+            [href]="config.social.facebookUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--outline"
+          >
+            <app-icon name="facebook" [size]="16" />
+            <span>Facebook &#64;{{ config.social.facebookHandle }}</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="visit-card__visual">
+        <img
+          src="assets/gallery/flowering-bougainvillea-pathway.jpg"
+          alt="Garden walkway inside Abad Nursery & Farm"
+          loading="lazy"
+        />
+        <div class="visit-card__floating-tag">
+          <img
+            [src]="config.logo.lightSurfaceSrc"
+            [alt]="config.logo.alt"
+            class="visit-card__mini-logo"
+          />
+          <div>
+            <strong>{{ config.brandName }}</strong>
+            <span>In-Person Nursery &amp; Farm</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,90 @@
+@if (catalog.selectedPlant(); as plant) {
+  <div
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="plant.name + ' care details'"
+    (click)="catalog.closePlantDetails()"
+  >
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <button
+        type="button"
+        class="modal-card__close"
+        aria-label="Close plant details"
+        (click)="catalog.closePlantDetails()"
+      >
+        <app-icon name="close" [size]="20" />
+      </button>
+
+      <div class="modal-card__media">
+        <img [src]="plant.image" [alt]="plant.name" />
+        <span class="modal-card__badge">{{ plant.availability }}</span>
+      </div>
+
+      <div class="modal-card__body">
+        <span class="modal-card__category">{{ plant.categoryLabel }}</span>
+        <h3 class="modal-card__title">{{ plant.name }}</h3>
+        <p class="modal-card__botanical">{{ plant.botanicalName }}</p>
+
+        <p class="modal-card__desc">{{ plant.shortDescription }}</p>
+
+        <div class="modal-card__note">
+          <strong>Abad Nursery Note:</strong>
+          <span>{{ plant.nurseryNote }}</span>
+        </div>
+
+        <div class="care-grid">
+          <div class="care-box">
+            <app-icon name="sun" [size]="16" />
+            <div>
+              <span>Sunlight</span>
+              <strong>{{ plant.care.sunlight }}</strong>
+            </div>
+          </div>
+          <div class="care-box">
+            <app-icon name="droplet" [size]="16" />
+            <div>
+              <span>Watering</span>
+              <strong>{{ plant.care.watering }}</strong>
+            </div>
+          </div>
+          <div class="care-box care-box--full">
+            <app-icon name="sprout" [size]="16" />
+            <div>
+              <span>Recommended Soil &amp; Spot</span>
+              <strong>{{ plant.care.soilTip }} — {{ plant.care.bestPlacement }}</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-card__sizes">
+          <span>Nursery Pot / Bag Options:</span>
+          <div class="modal-card__size-list">
+            @for (v of plant.variants; track v.potSize) {
+              <div class="variant-chip">
+                <strong>{{ v.potSize }}</strong>
+                <span>{{ v.label }}</span>
+              </div>
+            }
+          </div>
+        </div>
+
+        <div class="modal-card__actions">
+          <button type="button" class="btn btn--primary" (click)="visitNursery()">
+            <app-icon name="map-pin" [size]="16" />
+            <span>Visit Nursery to Pick</span>
+          </button>
+          <a
+            [href]="config.social.instagramUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--outline"
+          >
+            <app-icon name="instagram" [size]="16" />
+            <span>Ask &#64;{{ config.social.instagramHandle }}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+}

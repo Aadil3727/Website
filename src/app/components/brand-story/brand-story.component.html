@@ -1,0 +1,61 @@
+<section id="story" class="section story">
+  <div class="container story__grid">
+    <div class="story__visual">
+      <div class="story__photo-main">
+        <img
+          src="assets/plants/organic-soil-sapling.jpg"
+          alt="Hands potting a green sapling in rich organic soil at Abad Nursery"
+          loading="lazy"
+        />
+      </div>
+      <div class="story__photo-accent">
+        <img
+          src="assets/plants/royal-bougainvillea.jpg"
+          alt="Flowering garden pathway at Abad Nursery & Farm"
+          loading="lazy"
+        />
+      </div>
+      <div class="story__badge">
+        <span class="story__badge-title">{{ config.brandName }}</span>
+        <span class="story__badge-sub">Grown offline on our farm beds</span>
+      </div>
+    </div>
+
+    <div class="story__body">
+      <span class="eyebrow">
+        <app-icon name="leaf" [size]="14" />
+        <span>Our Nursery &amp; Philosophy</span>
+      </span>
+
+      <h2 class="section-title">
+        Rooted in Patience at {{ config.farmBannerName }}
+      </h2>
+
+      <p class="story__lead">
+        At <strong>{{ config.brandName }}</strong>, we believe choosing a plant is best experienced
+        offline — smelling fresh damp soil, spotting opening rosebuds, and selecting the exact pot
+        that fits your space.
+      </p>
+
+      <p class="story__text">
+        This online showcase lets you preview what is currently thriving across our shade houses and
+        farm rows before you visit. No confusing online carts — just real plants, healthy foliage, and
+        friendly guidance when you arrive.
+      </p>
+
+      <div class="story__pillars">
+        @for (pillar of pillars; track pillar.title) {
+          <div class="pillar">
+            <div class="pillar__icon">
+              <app-icon [name]="pillar.icon" [size]="20" />
+            </div>
+            <div>
+              <h3 class="pillar__title">{{ pillar.title }}</h3>
+              <p class="pillar__desc">{{ pillar.description }}</p>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

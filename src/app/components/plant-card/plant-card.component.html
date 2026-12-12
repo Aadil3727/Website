@@ -1,0 +1,54 @@
+<article class="plant-card">
+  <div class="plant-card__media" (click)="onInspect()">
+    <img [src]="plant.image" [alt]="plant.name" loading="lazy" />
+    <span class="plant-card__status">{{ plant.availability }}</span>
+  </div>
+
+  <div class="plant-card__content">
+    <div class="plant-card__top">
+      <span class="plant-card__category">{{ plant.categoryLabel }}</span>
+      <span class="plant-card__botanical">{{ plant.botanicalName }}</span>
+    </div>
+
+    <h3 class="plant-card__title">{{ plant.name }}</h3>
+    <p class="plant-card__desc">{{ plant.shortDescription }}</p>
+
+    <div class="plant-card__care">
+      <span class="care-chip">
+        <app-icon name="sun" [size]="13" />
+        <span>{{ plant.care.sunlight }}</span>
+      </span>
+      <span class="care-chip">
+        <app-icon name="droplet" [size]="13" />
+        <span>{{ plant.care.watering }}</span>
+      </span>
+    </div>
+
+    <div class="plant-card__variants">
+      <span class="plant-card__variants-label">Available sizes at nursery:</span>
+      <div class="plant-card__size-pills">
+        @for (variant of plant.variants; track variant.potSize) {
+          <span class="size-pill">{{ variant.potSize }}</span>
+        }
+      </div>
+    </div>
+
+    <div class="plant-card__footer">
+      <button type="button" class="btn btn--outline plant-card__btn" (click)="onInspect()">
+        <span>View Care &amp; Details</span>
+        <app-icon name="arrow-right" [size]="15" />
+      </button>
+
+      @if (commerce.canAddToCart()) {
+        <!-- Future e-commerce extension hook (hidden in view-only mode) -->
+        <button
+          type="button"
+          class="btn btn--primary plant-card__btn"
+          (click)="commerce.onSelectPlantAction(plant)"
+        >
+          <span>Add to Basket</span>
+        </button>
+      }
+    </div>
+  </div>
+</article>

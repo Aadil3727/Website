@@ -1,0 +1,112 @@
+.catalog {
+  &__header {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+
+    @media (min-width: 900px) {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+
+    .section-header {
+      margin-bottom: 0;
+    }
+  }
+
+  &__search-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 340px;
+
+    app-icon {
+      position: absolute;
+      left: 0.95rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--color-text-soft);
+      pointer-events: none;
+    }
+  }
+
+  &__search {
+    width: 100%;
+    padding: 0.78rem 1rem 0.78rem 2.6rem;
+    border-radius: var(--radius-pill);
+    border: 1.5px solid var(--color-border);
+    background-color: #fff;
+    font-family: inherit;
+    font-size: 0.92rem;
+    color: var(--color-text);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+    &:focus {
+      outline: none;
+      border-color: var(--color-emerald-700);
+      box-shadow: 0 0 0 3px rgba(27, 94, 58, 0.12);
+    }
+  }
+
+  &__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-bottom: 2rem;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+
+    @media (min-width: 680px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (min-width: 1040px) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  &__empty {
+    text-align: center;
+    padding: 3rem 1.5rem;
+    background-color: var(--color-cream);
+    border-radius: var(--radius-lg);
+    border: 1px dashed var(--color-border);
+
+    p {
+      margin: 0 0 1rem;
+      color: var(--color-text-muted);
+      font-weight: 500;
+    }
+  }
+}
+
+.filter-tab {
+  padding: 0.56rem 1.05rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+  background-color: #fff;
+  color: var(--color-text-muted);
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+
+  &:hover {
+    border-color: var(--color-forest-800);
+    color: var(--color-forest-950);
+  }
+
+  &--active {
+    background-color: var(--color-forest-900);
+    border-color: var(--color-forest-900);
+    color: #fff;
+
+    &:hover {
+      color: #fff;
+    }
+  }
+}

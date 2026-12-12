@@ -1,0 +1,92 @@
+<section id="top" class="hero">
+  <div class="hero__backdrop">
+    <img
+      src="assets/hero/hero-nursery.jpg"
+      alt="Sunlit rows of red roses and tropical greenery at Abad Nursery & Farm"
+      class="hero__bg-img"
+    />
+    <div class="hero__scrim"></div>
+  </div>
+
+  <div class="container hero__content">
+    <div class="hero__main">
+      <div class="hero__badge">
+        <span class="hero__badge-dot"></span>
+        <span>{{ config.heroEyebrow }}</span>
+      </div>
+
+      <h1 class="hero__title">
+        {{ config.farmBannerName }}
+        <span class="hero__title-accent">Living Greens Grown With Care</span>
+      </h1>
+
+      <p class="hero__subtitle">
+        {{ config.heroSubheadline }}
+      </p>
+
+      <div class="hero__actions">
+        <a href="#plants" class="btn btn--rose">
+          <app-icon name="leaf" [size]="17" />
+          <span>Explore Plant Showcase</span>
+        </a>
+        <a href="#visit" class="btn btn--ghost-light">
+          <app-icon name="map-pin" [size]="17" />
+          <span>Visit Abad Nursery &amp; Farm</span>
+        </a>
+      </div>
+
+      <div class="hero__meta">
+        <span class="hero__meta-item">
+          <app-icon name="clock" [size]="15" />
+          <span>{{ config.visitInfo.daysOpen }} • {{ config.visitInfo.hoursLabel }}</span>
+        </span>
+        <span class="hero__meta-divider" aria-hidden="true">•</span>
+        <a
+          [href]="config.social.instagramUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hero__meta-link"
+        >
+          <app-icon name="instagram" [size]="15" />
+          <span>&#64;{{ config.social.instagramHandle }}</span>
+        </a>
+        <span class="hero__meta-divider" aria-hidden="true">•</span>
+        <a
+          [href]="config.social.facebookUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hero__meta-link"
+        >
+          <app-icon name="facebook" [size]="15" />
+          <span>Facebook</span>
+        </a>
+      </div>
+    </div>
+
+    <aside class="hero__crest-card" aria-label="Abad Nursery Brand Crest">
+      <div class="hero__crest-image-wrap">
+        <img
+          [src]="config.logo.lightSurfaceSrc"
+          [alt]="config.logo.alt"
+          class="hero__crest-img"
+        />
+      </div>
+      <div class="hero__crest-caption">
+        <span class="hero__crest-tag">Offline Nursery Showcase</span>
+        <strong>Handpick Your Plants In Person</strong>
+        <p>Browse varieties online, then visit our nursery beds to choose your exact pot &amp; bloom.</p>
+      </div>
+    </aside>
+  </div>
+
+  <div class="hero__strip">
+    <div class="container hero__strip-grid">
+      @for (item of highlights; track item.label) {
+        <div class="hero__strip-item">
+          <app-icon [name]="item.icon" [size]="17" />
+          <span>{{ item.label }}</span>
+        </div>
+      }
+    </div>
+  </div>
+</section>

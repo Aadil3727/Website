@@ -1,0 +1,66 @@
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <div class="footer__crest">
+        <img
+          [src]="config.logo.darkSurfaceSrc"
+          [alt]="config.logo.alt"
+          class="footer__logo-img"
+        />
+      </div>
+      <div>
+        <h2 class="footer__name">{{ config.farmBannerName }}</h2>
+        <p class="footer__tagline">
+          {{ config.shortTagline }}. Visit our offline nursery to experience live blooms, indoor greens, and healthy saplings firsthand.
+        </p>
+      </div>
+    </div>
+
+    <div class="footer__col">
+      <h3 class="footer__heading">Explore</h3>
+      <ul class="footer__list">
+        @for (link of quickLinks; track link.href) {
+          <li>
+            <a [href]="link.href">{{ link.label }}</a>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div class="footer__col">
+      <h3 class="footer__heading">Connect With Us</h3>
+      <div class="footer__socials">
+        <a
+          [href]="config.social.instagramUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer__social-link"
+        >
+          <app-icon name="instagram" [size]="17" />
+          <span>Instagram &#64;{{ config.social.instagramHandle }}</span>
+        </a>
+        <a
+          [href]="config.social.facebookUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer__social-link"
+        >
+          <app-icon name="facebook" [size]="17" />
+          <span>Facebook &#64;{{ config.social.facebookHandle }}</span>
+        </a>
+      </div>
+
+      <div class="footer__hours">
+        <app-icon name="clock" [size]="15" />
+        <span>{{ config.visitInfo.daysOpen }} • {{ config.visitInfo.hoursLabel }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer__bottom">
+    <div class="container footer__bottom-inner">
+      <span>&copy; {{ currentYear }} {{ config.brandName }} ({{ config.farmBannerName }}). All rights reserved.</span>
+      <span class="footer__note">Offline Plant Showcase • Visit In Person</span>
+    </div>
+  </div>
+</footer>

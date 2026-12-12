@@ -1,0 +1,43 @@
+:root {
+  /* Botanical Brand Palette inspired by Abad Nursery Logo (Emerald + Crimson Rose + Warm Ivory) */
+  --color-ivory: #faf7f0;
+  --color-cream: #f3ede0;
+  --color-sand: #e7dfd0;
+  --color-surface: #ffffff;
+  --color-forest-950: #0b2416;
+  --color-forest-900: #113924;
+  --color-forest-800: #174c30;
+  --color-emerald-700: #1b5e3a;
+  --color-sage-500: #557a62;
+  --color-sage-200: #d8e4dc;
+  --color-sage-100: #ebf2ed;
+  --color-rose-700: #9f1239;
+  --color-rose-600: #be123c;
+  --color-rose-100: #ffe4e6;
+  --color-terracotta: #b85d3b;
+  --color-gold: #c88a2b;
+
+  --color-text: #16261c;
+  --color-text-muted: #4b5d52;
+  --color-text-soft: #6a7b70;
+  --color-border: rgba(17, 57, 36, 0.12);
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Spacing & Radii */
+  --container-max: 1200px;
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-soft: 0 10px 30px -12px rgba(17, 57, 36, 0.1);
+  --shadow-card: 0 16px 38px -18px rgba(17, 57, 36, 0.14);
+  --shadow-lift: 0 22px 44px -16px rgba(17, 57, 36, 0.2);
+
+  /* Motion */
+  --ease-botanical: cubic-bezier(0.22, 1, 0.36, 1);
+}

@@ -1,0 +1,75 @@
+<section id="instagram" class="section instagram">
+  <div class="container">
+    <div class="ig-banner">
+      <div class="ig-banner__profile">
+        <div class="ig-banner__avatar">
+          <img [src]="config.logo.lightSurfaceSrc" [alt]="config.logo.alt" />
+        </div>
+        <div>
+          <span class="eyebrow">
+            <app-icon name="instagram" [size]="14" />
+            <span>Fresh Updates From Our Nursery</span>
+          </span>
+          <h2 class="section-title ig-banner__title">&#64;{{ config.social.instagramHandle }} on Instagram</h2>
+          <p class="section-subtitle">
+            Daily flowering arrivals, farm batch updates &amp; plant care reels straight from Abad Nursery &amp; Farm.
+          </p>
+        </div>
+      </div>
+
+      <div class="ig-banner__actions">
+        <a
+          [href]="config.social.instagramUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--rose"
+        >
+          <app-icon name="instagram" [size]="17" />
+          <span>Follow &#64;{{ config.social.instagramHandle }}</span>
+          <app-icon name="external-link" [size]="14" />
+        </a>
+
+        <a
+          [href]="config.social.facebookUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--outline"
+        >
+          <app-icon name="facebook" [size]="17" />
+          <span>Facebook Page</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="ig-grid">
+      @for (post of posts; track post.id) {
+        <a
+          [href]="post.permalink"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ig-card"
+          [attr.aria-label]="'Open Instagram post: ' + post.tag"
+        >
+          <img [src]="post.image" [alt]="post.caption" loading="lazy" class="ig-card__img" />
+
+          <span class="ig-card__tag">{{ post.tag }}</span>
+
+          <div class="ig-card__overlay">
+            <div class="ig-card__meta">
+              <span class="ig-card__likes">
+                <app-icon name="heart" [size]="14" />
+                <span>{{ post.likesLabel }}</span>
+              </span>
+              <span>{{ post.postedLabel }}</span>
+            </div>
+            <p class="ig-card__caption">{{ post.caption }}</p>
+            <span class="ig-card__link">
+              <span>View on Instagram</span>
+              <app-icon name="external-link" [size]="13" />
+            </span>
+          </div>
+        </a>
+      }
+    </div>
+  </div>
+</section>
