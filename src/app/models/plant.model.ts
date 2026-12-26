@@ -1,14 +1,14 @@
-export type PlantCategoryId =
-  | 'all'
-  | 'roses-flowers'
-  | 'indoor-greens'
-  | 'fruit-saplings'
-  | 'succulents-bonsai'
-  | 'soil-care';
+export type PlantCategoryId = string;
 
 export type SunlightLevel = 'Full Sun' | 'Bright Indirect' | 'Partial Shade' | 'Low to Medium';
 export type WateringLevel = 'Daily Mist / Moist' | 'Moderate (2–3x/wk)' | 'Low (Weekly)';
-export type AvailabilityStatus = 'In Nursery Stock' | 'Seasonal Bloom' | 'Fresh Farm Batch';
+export type AvailabilityStatus = 'In Nursery Stock' | 'Seasonal Bloom' | 'Fresh Farm Batch' | 'Out of Stock';
+
+export interface PlantSubcategory {
+  id: string;
+  name: string;
+  slug: string;
+}
 
 export interface PlantVariantOption {
   label: string;
@@ -19,8 +19,8 @@ export interface PlantVariantOption {
 }
 
 export interface PlantCareGuide {
-  sunlight: SunlightLevel;
-  watering: WateringLevel;
+  sunlight: SunlightLevel | string;
+  watering: WateringLevel | string;
   soilTip: string;
   bestPlacement: string;
 }
@@ -30,12 +30,14 @@ export interface PlantProduct {
   slug: string;
   name: string;
   botanicalName: string;
-  category: Exclude<PlantCategoryId, 'all'>;
+  category: string;
   categoryLabel: string;
+  subcategory?: string;
+  subcategoryLabel?: string;
   shortDescription: string;
   nurseryNote: string;
   image: string;
-  availability: AvailabilityStatus;
+  availability: AvailabilityStatus | string;
   featured: boolean;
   care: PlantCareGuide;
   variants: PlantVariantOption[];
@@ -43,10 +45,13 @@ export interface PlantProduct {
 }
 
 export interface PlantCategorySummary {
-  id: Exclude<PlantCategoryId, 'all'>;
+  id: string;
+  slug?: string;
   title: string;
   subtitle: string;
   countLabel: string;
+  plantCount?: number;
   accentColor: 'rose' | 'emerald' | 'terracotta' | 'gold' | 'sage';
   image: string;
+  subcategories: PlantSubcategory[];
 }

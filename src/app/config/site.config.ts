@@ -11,6 +11,8 @@ export interface SiteFeaturesConfig {
 }
 
 export interface SiteConfig {
+  /** Base URL for the backend API (Express / AWS). Defaults to local backend during dev. */
+  apiBaseUrl: string;
   brandName: string;
   farmBannerName: string;
   shortTagline: string;
@@ -25,6 +27,17 @@ export interface SiteConfig {
   social: {
     instagramHandle: string;
     instagramUrl: string;
+    /**
+     * Optional AWS Amplify / Lambda Function URL (see amplify-functions/instagram-feed)
+     * that returns { posts: [...] } securely from the Instagram Graph API.
+     */
+    instagramApiUrl: string;
+    /**
+     * Optional public read-only JSON feed URL from Behold.so (https://behold.so)
+     * to automatically sync live @abadnursery posts without managing your own backend.
+     * Example: 'https://feeds.behold.so/XXXXXXXXXXXXXX'
+     */
+    beholdJsonFeedUrl: string;
     facebookHandle: string;
     facebookUrl: string;
   };
@@ -42,14 +55,31 @@ export interface SiteConfig {
     whatsappNumber: string;
     email: string;
     googleMapsUrl: string;
+    /**
+     * Optional Google Maps Embed URL (from Google Maps -> Share -> Embed a map -> src="...")
+     * When set, displays your live interactive Google Maps card in the Visit Us section.
+     */
+    googleMapsEmbedUrl: string;
     googleReviewUrl: string;
+    /**
+     * Optional AWS Amplify / Lambda Function URL (see amplify-functions/google-reviews)
+     * that returns real Google Maps reviews securely from Google Places API (New).
+     */
+    googleReviewsApiUrl: string;
+    /**
+     * Optional free Featurable Widget UUID (https://featurable.com) connected to your Google Business Profile
+     * to automatically display your real Google Maps reviews and star score without a backend.
+     */
+    featurableWidgetId: string;
     googleRatingScore: string;
+    googleTotalReviewsLabel: string;
     googleRatingLabel: string;
   };
   features: SiteFeaturesConfig;
 }
 
 export const SITE_CONFIG: SiteConfig = {
+  apiBaseUrl: 'http://localhost:3001/api',
   brandName: 'Abad Nursery',
   farmBannerName: 'Abad Nursery & Farm',
   shortTagline: 'Fresh Farm-Grown Plants, Roses & Garden Care',
@@ -65,6 +95,8 @@ export const SITE_CONFIG: SiteConfig = {
   social: {
     instagramHandle: 'abadnursery',
     instagramUrl: 'https://www.instagram.com/abadnursery/',
+    instagramApiUrl: '', // Paste your AWS Lambda Function URL from amplify-functions/instagram-feed
+    beholdJsonFeedUrl: '', // Paste your Behold.so JSON feed URL here for automatic live Instagram posts
     facebookHandle: 'abadnursery',
     facebookUrl: 'https://www.facebook.com/abadnursery/',
   },
@@ -78,10 +110,14 @@ export const SITE_CONFIG: SiteConfig = {
     phoneDisplay: '', // e.g. '+91 98XXX XXXXX'
     whatsappNumber: '', // e.g. '9198XXXXXXXX' (digits only, with country code)
     email: '', // e.g. 'hello@abadnursery.com'
-    googleMapsUrl: '', // Paste your Google Maps share link here
+    googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Abad+Nursery+%26+Farm', // Replace with your exact Google Maps share link anytime
+    googleMapsEmbedUrl: '', // Paste your Google Maps "Embed a map" iframe src URL here
     googleReviewUrl: '', // Paste your Google Business "Write a Review" link here
-    googleRatingScore: '4.9',
-    googleRatingLabel: 'Trusted by Local Gardeners & Plant Lovers',
+    googleReviewsApiUrl: '', // Paste your AWS Lambda Function URL from amplify-functions/google-reviews
+    featurableWidgetId: '', // Paste your Featurable.com widget UUID for live auto-synced Google reviews
+    googleRatingScore: '', // Optional manual score (e.g. '4.6') or auto-populated by featurableWidgetId
+    googleTotalReviewsLabel: '', // Optional count label (e.g. '120+ Google Maps Reviews')
+    googleRatingLabel: 'Verified Google Business & Maps Reviews',
   },
   features: {
     commerceMode: 'view-only',

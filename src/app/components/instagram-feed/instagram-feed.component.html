@@ -8,11 +8,11 @@
         <div>
           <span class="eyebrow">
             <app-icon name="instagram" [size]="14" />
-            <span>Fresh Updates From Our Nursery</span>
+            <span>Official Social Feed</span>
           </span>
           <h2 class="section-title ig-banner__title">&#64;{{ config.social.instagramHandle }} on Instagram</h2>
           <p class="section-subtitle">
-            Daily flowering arrivals, farm batch updates &amp; plant care reels straight from Abad Nursery &amp; Farm.
+            Real flowering arrivals, farm batch updates &amp; plant care reels straight from Abad Nursery &amp; Farm.
           </p>
         </div>
       </div>
@@ -41,35 +41,119 @@
       </div>
     </div>
 
-    <div class="ig-grid">
-      @for (post of posts; track post.id) {
-        <a
-          [href]="post.permalink"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="ig-card"
-          [attr.aria-label]="'Open Instagram post: ' + post.tag"
-        >
-          <img [src]="post.image" [alt]="post.caption" loading="lazy" class="ig-card__img" />
-
-          <span class="ig-card__tag">{{ post.tag }}</span>
-
-          <div class="ig-card__overlay">
-            <div class="ig-card__meta">
-              <span class="ig-card__likes">
-                <app-icon name="heart" [size]="14" />
-                <span>{{ post.likesLabel }}</span>
-              </span>
-              <span>{{ post.postedLabel }}</span>
-            </div>
-            <p class="ig-card__caption">{{ post.caption }}</p>
-            <span class="ig-card__link">
-              <span>View on Instagram</span>
-              <app-icon name="external-link" [size]="13" />
-            </span>
-          </div>
-        </a>
+    @switch (mode()) {
+      @case ('loading') {
+        <div class="ig-loading" aria-busy="true">
+          @for (item of [1, 2, 3]; track item) {
+            <div class="ig-skeleton"></div>
+          }
+        </div>
       }
-    </div>
+
+      @case ('embeds') {
+        <div class="ig-embeds-grid">
+          @for (item of embedItems(); track item.id) {
+            <div class="ig-embed-wrap">
+              <blockquote
+                class="instagram-media"
+                [attr.data-instgrm-permalink]="item.permalink"
+                data-instgrm-captioned
+                data-instgrm-version="14"
+              >
+                <a [href]="item.permalink" target="_blank" rel="noopener noreferrer">
+                  View post on &#64;{{ config.social.instagramHandle }}
+                </a>
+              </blockquote>
+            </div>
+          }
+        </div>
+      }
+
+      @case ('live-feed') {
+        <div class="ig-grid">
+          @for (post of posts(); track post.id) {
+            <a
+              [href]="post.permalink"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="ig-card"
+              [attr.aria-label]="'Open Instagram post: ' + post.caption"
+            >
+              <img [src]="post.image" [alt]="post.caption" loading="lazy" class="ig-card__img" />
+              <span class="ig-card__tag">{{ post.tag }}</span>
+
+              <div class="ig-card__overlay">
+                <div class="ig-card__meta">
+                  <span>&#64;{{ config.social.instagramHandle }}</span>
+                  <span>{{ post.postedLabel }}</span>
+                </div>
+                <p class="ig-card__caption">{{ post.caption }}</p>
+                <span class="ig-card__link">
+                  <span>View on Instagram</span>
+                  <app-icon name="external-link" [size]="13" />
+                </span>
+              </div>
+            </a>
+          }
+        </div>
+      }
+
+      @case ('local') {
+        <div class="ig-grid">
+          @for (post of posts(); track post.id) {
+            <a
+              [href]="post.permalink"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="ig-card"
+              [attr.aria-label]="'Open Instagram profile @' + config.social.instagramHandle"
+            >
+              <img [src]="post.image" [alt]="post.caption" loading="lazy" class="ig-card__img" />
+              <span class="ig-card__tag">{{ post.tag }}</span>
+
+              <div class="ig-card__overlay">
+                <div class="ig-card__meta">
+                  <span>&#64;{{ config.social.instagramHandle }}</span>
+                  <span>{{ post.postedLabel }}</span>
+                </div>
+                <p class="ig-card__caption">{{ post.caption }}</p>
+                <span class="ig-card__link">
+                  <span>View on Instagram</span>
+                  <app-icon name="external-link" [size]="13" />
+                </span>
+              </div>
+            </a>
+          }
+        </div>
+      }
+
+      @default {
+        <div class="ig-empty-showcase">
+          <div class="ig-empty-showcase__content">
+            <div class="ig-empty-showcase__icon">
+              <app-icon name="instagram" [size]="28" />
+            </div>
+            <div>
+              <h3>See Today’s Real Nursery Photos on &#64;{{ config.social.instagramHandle }}</h3>
+              <p>
+                Instagram restricts static websites from pulling private account feeds automatically without
+                an account connection. Tap below to view our real daily photos and reels directly on Instagram,
+                or connect a live feed / post URLs to embed them right here.
+              </p>
+            </div>
+          </div>
+          <a
+            [href]="config.social.instagramUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--rose"
+          >
+            <app-icon name="instagram" [size]="17" />
+            <span>Open &#64;{{ config.social.instagramHandle }} on Instagram</span>
+            <app-icon name="external-link" [size]="14" />
+          </a>
+        </div>
+      }
+    }
   </div>
 </section>

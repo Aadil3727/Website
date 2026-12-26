@@ -53,7 +53,15 @@
     display: flex;
     flex-wrap: wrap;
     gap: 0.55rem;
+    margin-bottom: 1rem;
+  }
+
+  &__subtabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
     margin-bottom: 2rem;
+    padding-left: 0.25rem;
   }
 
   &__grid {
@@ -108,5 +116,27 @@
     &:hover {
       color: #fff;
     }
+  }
+}
+
+.subfilter-chip {
+  padding: 0.36rem 0.85rem;
+  border-radius: var(--radius-pill);
+  border: 1px dashed rgba(17, 57, 36, 0.28);
+  background-color: var(--color-cream);
+  color: var(--color-forest-900);
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: var(--color-emerald-700);
+  }
+
+  &--active {
+    background-color: var(--color-rose-600);
+    border-style: solid;
+    border-color: var(--color-rose-600);
+    color: #fff;
   }
 }

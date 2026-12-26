@@ -40,3 +40,12 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Backend API secrets & local uploads
+backend/.env
+backend/node_modules
+backend/data/db.json
+backend/uploads/plants/*
+backend/uploads/categories/*
+backend/uploads/gallery/*
+!backend/uploads/**/.gitkeep

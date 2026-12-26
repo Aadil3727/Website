@@ -22,7 +22,9 @@
       </div>
 
       <div class="modal-card__body">
-        <span class="modal-card__category">{{ plant.categoryLabel }}</span>
+        <span class="modal-card__category">
+          {{ plant.categoryLabel }}@if (plant.subcategoryLabel) { • {{ plant.subcategoryLabel }}}
+        </span>
         <h3 class="modal-card__title">{{ plant.name }}</h3>
         <p class="modal-card__botanical">{{ plant.botanicalName }}</p>
 

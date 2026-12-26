@@ -1,6 +1,6 @@
-import { Component, HostListener, computed, signal } from '@angular/core';
-import { GALLERY_PHOTOS } from '../../data/gallery-manifest.generated';
+import { Component, HostListener, computed, inject, signal } from '@angular/core';
 import { GalleryPhoto } from '../../models/gallery.model';
+import { CatalogService } from '../../services/catalog.service';
 import { IconComponent } from '../../shared/icon/icon.component';
 
 @Component({
@@ -11,7 +11,8 @@ import { IconComponent } from '../../shared/icon/icon.component';
   styleUrl: './gallery-showcase.component.scss',
 })
 export class GalleryShowcaseComponent {
-  readonly allPhotos = signal<GalleryPhoto[]>(GALLERY_PHOTOS);
+  private readonly catalog = inject(CatalogService);
+  readonly allPhotos = this.catalog.galleryPhotos;
   readonly activeCategory = signal<string>('All');
   readonly activeLightboxIndex = signal<number | null>(null);
 

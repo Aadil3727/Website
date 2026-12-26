@@ -1,0 +1,601 @@
+<div class="admin-shell">
+  @if (checkingAuth()) {
+    <div class="admin-center">
+      <p>Checking admin session...</p>
+    </div>
+  } @else if (!isAuthenticated()) {
+    <div class="login-wrap">
+      <div class="login-card">
+        <div class="login-card__brand">
+          <img [src]="config.logo.lightSurfaceSrc" [alt]="config.logo.alt" />
+          <div>
+            <h1>{{ config.brandName }}</h1>
+            <span>Admin Studio Login</span>
+          </div>
+        </div>
+
+        <p class="login-card__note">
+          Sign in to upload plant photos, manage Indoor / Outdoor categories &amp; subcategories,
+          and check live Google Maps Reviews API status.
+        </p>
+
+        @if (!health()) {
+          <div class="status-banner status-banner--warn">
+            Backend API not reachable at <code>{{ config.apiBaseUrl }}</code>. Start the API server
+            with <code>npm --prefix backend run dev</code>.
+          </div>
+        }
+
+        @if (authError()) {
+          <div class="status-banner status-banner--error">{{ authError() }}</div>
+        }
+
+        <form (ngSubmit)="onLogin()" class="admin-form">
+          <label class="field">
+            <span>Admin Email</span>
+            <input
+              type="email"
+              name="email"
+              required
+              placeholder="admin@abadnursery.com"
+              [ngModel]="loginEmail()"
+              (ngModelChange)="loginEmail.set($event)"
+            />
+          </label>
+
+          <label class="field">
+            <span>Password</span>
+            <input
+              type="password"
+              name="password"
+              required
+              placeholder="Enter admin password"
+              [ngModel]="loginPassword()"
+              (ngModelChange)="loginPassword.set($event)"
+            />
+          </label>
+
+          <button type="submit" class="btn btn--primary login-card__btn" [disabled]="authBusy()">
+            {{ authBusy() ? 'Signing in...' : 'Sign In to Admin Panel' }}
+          </button>
+        </form>
+
+        <a routerLink="/" class="login-card__back">
+          <app-icon name="chevron-left" [size]="15" />
+          <span>Back to Public Website</span>
+        </a>
+      </div>
+    </div>
+  } @else {
+    <header class="admin-header">
+      <div class="container admin-header__inner">
+        <div class="admin-header__brand">
+          <img [src]="config.logo.lightSurfaceSrc" [alt]="config.logo.alt" />
+          <div>
+            <strong>{{ config.brandName }} Admin</strong>
+            <span>Catalog &amp; API Studio</span>
+          </div>
+        </div>
+
+        <div class="admin-header__actions">
+          <a routerLink="/" class="btn btn--outline btn--sm">
+            <app-icon name="external-link" [size]="14" />
+            <span>View Live Site</span>
+          </a>
+          <button type="button" class="btn btn--outline btn--sm" (click)="loadAllData()">
+            Refresh
+          </button>
+          <button type="button" class="btn btn--rose btn--sm" (click)="logout()">
+            Log Out
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container admin-main">
+      @if (toastMessage(); as toast) {
+        <div class="toast" [class.toast--error]="toast.tone === 'error'">
+          {{ toast.text }}
+        </div>
+      }
+
+      <div class="metrics-row">
+        <div class="metric-card">
+          <span>Plants Uploaded</span>
+          <strong>{{ plants().length }}</strong>
+        </div>
+        <div class="metric-card">
+          <span>Main Categories</span>
+          <strong>{{ categories().length }}</strong>
+        </div>
+        <div class="metric-card">
+          <span>Subcategories</span>
+          <strong>{{ totalSubcategories() }}</strong>
+        </div>
+        <div class="metric-card">
+          <span>Gallery Photos</span>
+          <strong>{{ galleryPhotos().length }}</strong>
+        </div>
+      </div>
+
+      <nav class="admin-tabs" role="tablist">
+        <button
+          type="button"
+          class="admin-tab"
+          [class.admin-tab--active]="activeTab() === 'plants'"
+          (click)="activeTab.set('plants')"
+        >
+          Plants &amp; Products
+        </button>
+        <button
+          type="button"
+          class="admin-tab"
+          [class.admin-tab--active]="activeTab() === 'categories'"
+          (click)="activeTab.set('categories')"
+        >
+          Categories &amp; Subcategories
+        </button>
+        <button
+          type="button"
+          class="admin-tab"
+          [class.admin-tab--active]="activeTab() === 'gallery'"
+          (click)="activeTab.set('gallery')"
+        >
+          Gallery Photos
+        </button>
+        <button
+          type="button"
+          class="admin-tab"
+          [class.admin-tab--active]="activeTab() === 'integrations'"
+          (click)="activeTab.set('integrations')"
+        >
+          Google &amp; Instagram APIs
+        </button>
+      </nav>
+
+      <!-- PLANTS TAB -->
+      @if (activeTab() === 'plants') {
+        <div class="admin-grid">
+          <section class="panel-card">
+            <div class="panel-card__head">
+              <h2>{{ editingPlantId() ? 'Edit Plant Product' : 'Upload New Plant / Product' }}</h2>
+              @if (editingPlantId()) {
+                <button type="button" class="btn btn--outline btn--sm" (click)="resetPlantForm()">
+                  Cancel Edit
+                </button>
+              }
+            </div>
+
+            <form (ngSubmit)="savePlant()" class="admin-form">
+              <div class="upload-box">
+                @if (plantImagePreview) {
+                  <img [src]="plantImagePreview" alt="Plant preview" class="upload-box__preview" />
+                } @else {
+                  <div class="upload-box__placeholder">
+                    <app-icon name="camera" [size]="28" />
+                    <span>Upload plant photo (JPG, PNG, WebP)</span>
+                  </div>
+                }
+                <input
+                  type="file"
+                  accept="image/*"
+                  (change)="onPlantFileSelected($event)"
+                  class="upload-box__input"
+                />
+              </div>
+
+              <div class="field-row">
+                <label class="field">
+                  <span>Plant Name *</span>
+                  <input type="text" name="plantName" required [(ngModel)]="plantName" placeholder="e.g. Red Hybrid Rose" />
+                </label>
+                <label class="field">
+                  <span>Botanical Name</span>
+                  <input type="text" name="plantBotanical" [(ngModel)]="plantBotanical" placeholder="e.g. Rosa × hybrida" />
+                </label>
+              </div>
+
+              <div class="field-row">
+                <label class="field">
+                  <span>Category *</span>
+                  <select name="plantCategory" [(ngModel)]="plantCategory" (ngModelChange)="onPlantCategoryChange()" required>
+                    @for (cat of categories(); track cat.id) {
+                      <option [value]="cat.id">{{ cat.title }}</option>
+                    }
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Subcategory</span>
+                  <select name="plantSubcategory" [(ngModel)]="plantSubcategory">
+                    <option value="">None / General</option>
+                    @for (sub of formSubcategories(); track sub.id) {
+                      <option [value]="sub.id">{{ sub.name }}</option>
+                    }
+                  </select>
+                </label>
+              </div>
+
+              <div class="field-row">
+                <label class="field">
+                  <span>Availability</span>
+                  <select name="plantAvailability" [(ngModel)]="plantAvailability">
+                    <option value="In Nursery Stock">In Nursery Stock</option>
+                    <option value="Seasonal Bloom">Seasonal Bloom</option>
+                    <option value="Fresh Farm Batch">Fresh Farm Batch</option>
+                    <option value="Out of Stock">Out of Stock</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Tags (comma separated)</span>
+                  <input type="text" name="plantTags" [(ngModel)]="plantTags" placeholder="Air Purifying, Fragrant, Indoor" />
+                </label>
+              </div>
+
+              <label class="field">
+                <span>Short Description</span>
+                <textarea name="plantShortDesc" rows="2" [(ngModel)]="plantShortDesc" placeholder="Describe the plant, blooms, or size..."></textarea>
+              </label>
+
+              <label class="field">
+                <span>Nursery Visit Note</span>
+                <textarea name="plantNurseryNote" rows="2" [(ngModel)]="plantNurseryNote" placeholder="Tip for visitors inspecting this plant at the farm..."></textarea>
+              </label>
+
+              <div class="field-row">
+                <label class="field">
+                  <span>Sunlight</span>
+                  <select name="plantSunlight" [(ngModel)]="plantSunlight">
+                    <option value="Full Sun">Full Sun</option>
+                    <option value="Bright Indirect">Bright Indirect</option>
+                    <option value="Partial Shade">Partial Shade</option>
+                    <option value="Low to Medium">Low to Medium</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Watering</span>
+                  <select name="plantWatering" [(ngModel)]="plantWatering">
+                    <option value="Daily Mist / Moist">Daily Mist / Moist</option>
+                    <option value="Moderate (2–3x/wk)">Moderate (2–3x/wk)</option>
+                    <option value="Low (Weekly)">Low (Weekly)</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="field-row">
+                <label class="field">
+                  <span>Soil Tip</span>
+                  <input type="text" name="plantSoilTip" [(ngModel)]="plantSoilTip" placeholder="Well-draining compost mix" />
+                </label>
+                <label class="field">
+                  <span>Best Placement</span>
+                  <input type="text" name="plantBestPlacement" [(ngModel)]="plantBestPlacement" placeholder="Sunny balcony or living room corner" />
+                </label>
+              </div>
+
+              <div class="variants-editor">
+                <div class="variants-editor__head">
+                  <span>Available Pot / Bag Sizes</span>
+                  <button type="button" class="btn btn--outline btn--xs" (click)="addVariantRow()">
+                    + Add Size
+                  </button>
+                </div>
+                @for (variant of plantVariants; track $index) {
+                  <div class="variant-row">
+                    <input
+                      type="text"
+                      [name]="'vLabel' + $index"
+                      [(ngModel)]="variant.label"
+                      placeholder="Label (e.g. Terracotta Pot)"
+                    />
+                    <input
+                      type="text"
+                      [name]="'vSize' + $index"
+                      [(ngModel)]="variant.potSize"
+                      placeholder="Size (e.g. 10 inch)"
+                    />
+                    <button
+                      type="button"
+                      class="icon-btn"
+                      (click)="removeVariantRow($index)"
+                      aria-label="Remove size"
+                    >
+                      <app-icon name="close" [size]="15" />
+                    </button>
+                  </div>
+                }
+              </div>
+
+              <label class="checkbox-field">
+                <input type="checkbox" name="plantFeatured" [(ngModel)]="plantFeatured" />
+                <span>Mark as Featured Plant</span>
+              </label>
+
+              <button type="submit" class="btn btn--primary">
+                {{ editingPlantId() ? 'Save Changes' : 'Upload Plant to Catalog' }}
+              </button>
+            </form>
+          </section>
+
+          <section class="panel-card">
+            <div class="panel-card__head">
+              <h2>Existing Plants ({{ filteredAdminPlants().length }})</h2>
+              <input
+                type="search"
+                class="search-input"
+                placeholder="Filter list..."
+                [(ngModel)]="plantSearch"
+              />
+            </div>
+
+            <div class="item-list">
+              @for (plant of filteredAdminPlants(); track plant.id) {
+                <div class="item-row">
+                  <img [src]="plant.image" [alt]="plant.name" class="item-row__thumb" />
+                  <div class="item-row__info">
+                    <strong>{{ plant.name }}</strong>
+                    <div class="item-row__badges">
+                      <span class="mini-badge">{{ plant.categoryLabel }}</span>
+                      @if (plant.subcategoryLabel) {
+                        <span class="mini-badge mini-badge--soft">{{ plant.subcategoryLabel }}</span>
+                      }
+                      <span class="mini-badge mini-badge--status">{{ plant.availability }}</span>
+                    </div>
+                  </div>
+                  <div class="item-row__actions">
+                    <button type="button" class="btn btn--outline btn--xs" (click)="editPlant(plant)">
+                      Edit
+                    </button>
+                    <button type="button" class="btn btn--rose btn--xs" (click)="deletePlant(plant)">
+                      Delete
+                    </button>
+                  </div>
+                </div>
+              }
+            </div>
+          </section>
+        </div>
+      }
+
+      <!-- CATEGORIES & SUBCATEGORIES TAB -->
+      @if (activeTab() === 'categories') {
+        <div class="admin-grid">
+          <section class="panel-card">
+            <div class="panel-card__head">
+              <h2>{{ editingCategoryId() ? 'Edit Category' : 'Add Main Category' }}</h2>
+              @if (editingCategoryId()) {
+                <button type="button" class="btn btn--outline btn--sm" (click)="resetCategoryForm()">
+                  Cancel
+                </button>
+              }
+            </div>
+
+            <form (ngSubmit)="saveCategory()" class="admin-form">
+              <div class="upload-box upload-box--sm">
+                @if (catImagePreview) {
+                  <img [src]="catImagePreview" alt="Category cover" class="upload-box__preview" />
+                } @else {
+                  <div class="upload-box__placeholder">
+                    <app-icon name="camera" [size]="22" />
+                    <span>Upload category cover image</span>
+                  </div>
+                }
+                <input
+                  type="file"
+                  accept="image/*"
+                  (change)="onCategoryFileSelected($event)"
+                  class="upload-box__input"
+                />
+              </div>
+
+              <label class="field">
+                <span>Category Title *</span>
+                <input type="text" name="catTitle" required [(ngModel)]="catTitle" placeholder="e.g. Indoor Plants, Outdoor Plants" />
+              </label>
+
+              <label class="field">
+                <span>Short Subtitle</span>
+                <textarea name="catSubtitle" rows="2" [(ngModel)]="catSubtitle" placeholder="Describe what grows in this category..."></textarea>
+              </label>
+
+              <label class="field">
+                <span>Badge Color Accent</span>
+                <select name="catAccent" [(ngModel)]="catAccent">
+                  <option value="emerald">Emerald Green</option>
+                  <option value="rose">Abad Rose</option>
+                  <option value="terracotta">Terracotta Clay</option>
+                  <option value="gold">Golden Earth</option>
+                  <option value="sage">Soft Sage</option>
+                </select>
+              </label>
+
+              <button type="submit" class="btn btn--primary">
+                {{ editingCategoryId() ? 'Update Category' : 'Create Category' }}
+              </button>
+            </form>
+          </section>
+
+          <section class="panel-card">
+            <h2>Categories &amp; Nested Subcategories</h2>
+            <div class="cat-manager-list">
+              @for (cat of categories(); track cat.id) {
+                <div class="cat-manager-card">
+                  <div class="cat-manager-card__top">
+                    <img [src]="cat.image" [alt]="cat.title" class="cat-manager-card__thumb" />
+                    <div class="cat-manager-card__meta">
+                      <strong>{{ cat.title }}</strong>
+                      <span>{{ cat.countLabel }}</span>
+                    </div>
+                    <div class="item-row__actions">
+                      <button type="button" class="btn btn--outline btn--xs" (click)="editCategory(cat)">
+                        Edit
+                      </button>
+                      <button type="button" class="btn btn--rose btn--xs" (click)="deleteCategory(cat)">
+                        Delete
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="subcat-box">
+                    <span class="subcat-box__label">Subcategories:</span>
+                    <div class="subcat-pills">
+                      @for (sub of cat.subcategories; track sub.id) {
+                        <span class="subcat-pill">
+                          {{ sub.name }}
+                          <button
+                            type="button"
+                            (click)="deleteSubcategory(cat.id, sub)"
+                            [attr.aria-label]="'Remove ' + sub.name"
+                          >
+                            ×
+                          </button>
+                        </span>
+                      }
+                      @if (!cat.subcategories.length) {
+                        <span class="subcat-empty">No subcategories yet</span>
+                      }
+                    </div>
+                    <div class="subcat-add">
+                      <input
+                        type="text"
+                        placeholder="Add subcategory (e.g. Air Purifying)..."
+                        [(ngModel)]="newSubInputs[cat.id]"
+                        (keydown.enter)="addSubcategory(cat.id)"
+                      />
+                      <button type="button" class="btn btn--primary btn--xs" (click)="addSubcategory(cat.id)">
+                        + Add
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              }
+            </div>
+          </section>
+        </div>
+      }
+
+      <!-- GALLERY TAB -->
+      @if (activeTab() === 'gallery') {
+        <div class="admin-grid">
+          <section class="panel-card">
+            <h2>Upload Gallery Photo</h2>
+            <form (ngSubmit)="uploadGalleryPhoto()" class="admin-form">
+              <div class="upload-box">
+                @if (galleryImagePreview) {
+                  <img [src]="galleryImagePreview" alt="Gallery preview" class="upload-box__preview" />
+                } @else {
+                  <div class="upload-box__placeholder">
+                    <app-icon name="camera" [size]="28" />
+                    <span>Choose farm or nursery photo</span>
+                  </div>
+                }
+                <input
+                  type="file"
+                  accept="image/*"
+                  (change)="onGalleryFileSelected($event)"
+                  class="upload-box__input"
+                />
+              </div>
+
+              <label class="field">
+                <span>Photo Title</span>
+                <input type="text" name="galleryTitle" [(ngModel)]="galleryTitle" placeholder="e.g. Morning Rose Beds" />
+              </label>
+
+              <label class="field">
+                <span>Category Tag</span>
+                <input type="text" name="galleryCategory" [(ngModel)]="galleryCategory" placeholder="e.g. Outdoor Plants" />
+              </label>
+
+              <label class="field">
+                <span>Caption</span>
+                <textarea name="galleryCaption" rows="2" [(ngModel)]="galleryCaption" placeholder="Short caption for the lightbox view..."></textarea>
+              </label>
+
+              <button type="submit" class="btn btn--primary">Upload to Gallery</button>
+            </form>
+          </section>
+
+          <section class="panel-card">
+            <h2>Current Gallery ({{ galleryPhotos().length }})</h2>
+            <div class="gallery-admin-grid">
+              @for (photo of galleryPhotos(); track photo.id) {
+                <div class="gallery-admin-card">
+                  <img [src]="photo.src" [alt]="photo.title" />
+                  <div class="gallery-admin-card__body">
+                    <strong>{{ photo.title }}</strong>
+                    <span>{{ photo.category }}</span>
+                    <button
+                      type="button"
+                      class="btn btn--rose btn--xs"
+                      (click)="deleteGalleryPhoto(photo)"
+                    >
+                      Delete
+                    </button>
+                  </div>
+                </div>
+              }
+            </div>
+          </section>
+        </div>
+      }
+
+      <!-- INTEGRATIONS TAB -->
+      @if (activeTab() === 'integrations') {
+        <section class="panel-card integrations-panel">
+          <h2>Live API Integrations Status</h2>
+          <p class="integrations-panel__sub">
+            Secret keys live securely in <code>backend/.env</code> (or AWS environment variables)
+            — never inside your Angular frontend code.
+          </p>
+
+          <div class="integration-list">
+            <div class="integration-row">
+              <div>
+                <strong>Backend API Server</strong>
+                <span>{{ config.apiBaseUrl }}</span>
+              </div>
+              <span class="status-chip" [class.status-chip--ok]="health()?.ok">
+                {{ health()?.ok ? 'Connected' : 'Offline' }}
+              </span>
+            </div>
+
+            <div class="integration-row">
+              <div>
+                <strong>Google Maps Reviews API (Places API New)</strong>
+                <span>Requires <code>GOOGLE_PLACES_API_KEY</code> and <code>GOOGLE_PLACE_ID</code></span>
+              </div>
+              <span
+                class="status-chip"
+                [class.status-chip--ok]="health()?.integrations?.googleReviewsConfigured"
+              >
+                {{ health()?.integrations?.googleReviewsConfigured ? 'Configured' : 'Needs Keys' }}
+              </span>
+            </div>
+
+            <div class="integration-row">
+              <div>
+                <strong>Instagram Graph API (&#64;{{ config.social.instagramHandle }})</strong>
+                <span>Requires <code>INSTAGRAM_ACCESS_TOKEN</code></span>
+              </div>
+              <span
+                class="status-chip"
+                [class.status-chip--ok]="health()?.integrations?.instagramConfigured"
+              >
+                {{ health()?.integrations?.instagramConfigured ? 'Configured' : 'Needs Token' }}
+              </span>
+            </div>
+          </div>
+
+          <div class="integrations-panel__actions">
+            <button type="button" class="btn btn--primary" (click)="testGoogleReviewsApi()">
+              Test Live Google Reviews API
+            </button>
+            @if (googlePreviewStatus()) {
+              <p class="api-test-msg">{{ googlePreviewStatus() }}</p>
+            }
+          </div>
+        </section>
+      }
+    </main>
+  }
+</div>

@@ -105,22 +105,32 @@
       </div>
 
       <div class="visit-card__visual">
-        <img
-          src="assets/gallery/flowering-bougainvillea-pathway.jpg"
-          alt="Garden walkway inside Abad Nursery & Farm"
-          loading="lazy"
-        />
-        <div class="visit-card__floating-tag">
+        @if (safeMapEmbedUrl; as mapUrl) {
+          <iframe
+            [src]="mapUrl"
+            class="visit-card__map"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Abad Nursery & Farm Google Map"
+          ></iframe>
+        } @else {
           <img
-            [src]="config.logo.lightSurfaceSrc"
-            [alt]="config.logo.alt"
-            class="visit-card__mini-logo"
+            src="assets/gallery/flowering-bougainvillea-pathway.jpg"
+            alt="Garden walkway inside Abad Nursery & Farm"
+            loading="lazy"
           />
-          <div>
-            <strong>{{ config.brandName }}</strong>
-            <span>In-Person Nursery &amp; Farm</span>
+          <div class="visit-card__floating-tag">
+            <img
+              [src]="config.logo.lightSurfaceSrc"
+              [alt]="config.logo.alt"
+              class="visit-card__mini-logo"
+            />
+            <div>
+              <strong>{{ config.brandName }}</strong>
+              <span>In-Person Nursery &amp; Farm</span>
+            </div>
           </div>
-        </div>
+        }
       </div>
     </div>
   </div>

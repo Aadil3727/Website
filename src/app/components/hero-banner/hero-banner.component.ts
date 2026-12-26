@@ -16,6 +16,11 @@ export class HeroBannerComponent {
     { icon: 'sprout' as const, label: 'Farm-Acclimated Saplings' },
     { icon: 'sun' as const, label: 'Roses, Indoor & Fruit Stock' },
     { icon: 'map-pin' as const, label: 'Walk-In Offline Selection' },
-    { icon: 'star' as const, label: `${SITE_CONFIG.visitInfo.googleRatingScore}★ Local Garden Reviews` },
+    {
+      icon: 'star' as const,
+      label: SITE_CONFIG.visitInfo.googleRatingScore
+        ? `${SITE_CONFIG.visitInfo.googleRatingScore}★ Google Maps Reviews`
+        : 'Google Business Reviews',
+    },
   ];
 }

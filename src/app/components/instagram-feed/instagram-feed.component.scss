@@ -58,7 +58,8 @@
   }
 }
 
-.ig-grid {
+.ig-grid,
+.ig-loading {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 0.85rem;
@@ -66,6 +67,57 @@
   @media (min-width: 840px) {
     grid-template-columns: repeat(3, 1fr);
     gap: 1.25rem;
+  }
+}
+
+.ig-skeleton {
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-md);
+  background: linear-gradient(90deg, var(--color-cream) 25%, var(--color-sand) 50%, var(--color-cream) 75%);
+  background-size: 200% 100%;
+  animation: ig-shimmer 1.4s infinite;
+}
+
+@keyframes ig-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.ig-embeds-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  align-items: start;
+
+  @media (min-width: 720px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (min-width: 1080px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.ig-embed-wrap {
+  display: flex;
+  justify-content: center;
+  background-color: #fff;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  padding: 0.5rem;
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+
+  ::ng-deep .instagram-media {
+    margin: 0 !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-shadow: none !important;
   }
 }
 
@@ -145,12 +197,6 @@
     color: #fde68a;
   }
 
-  &__likes {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-  }
-
   &__caption {
     margin: 0;
     font-size: 0.82rem;
@@ -172,5 +218,55 @@
     font-size: 0.76rem;
     font-weight: 700;
     color: #a7f3d0;
+  }
+}
+
+.ig-empty-showcase {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: clamp(1.35rem, 3vw, 2rem);
+  border-radius: var(--radius-lg);
+  background-color: #fff;
+  border: 1.5px dashed var(--color-border);
+  box-shadow: var(--shadow-soft);
+
+  @media (min-width: 860px) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__content {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    max-width: 680px;
+
+    h3 {
+      margin: 0 0 0.35rem;
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      color: var(--color-forest-950);
+    }
+
+    p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--color-text-muted);
+      line-height: 1.6;
+    }
+  }
+
+  &__icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background-color: var(--color-rose-100);
+    color: var(--color-rose-700);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
   }
 }

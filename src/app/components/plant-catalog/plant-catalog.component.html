@@ -4,11 +4,11 @@
       <div class="section-header">
         <span class="eyebrow">
           <app-icon name="leaf" [size]="14" />
-          <span>Plant Showcase (View Only)</span>
+          <span>Plant Showcase</span>
         </span>
         <h2 class="section-title">Seasonal Plants &amp; Farm Stock</h2>
         <p class="section-subtitle">
-          Preview plant varieties, sunlight needs, and pot sizes available when you visit Abad Nursery offline.
+          Browse by Indoor, Outdoor, and subcategories to see what is thriving at Abad Nursery.
         </p>
       </div>
 
@@ -17,7 +17,7 @@
         <input
           type="search"
           class="catalog__search"
-          placeholder="Search rose, monstera, mango, soil..."
+          placeholder="Search rose, indoor, mango, soil..."
           [ngModel]="catalog.searchQuery()"
           (ngModelChange)="catalog.setSearchQuery($event)"
           aria-label="Search nursery plants"
@@ -26,19 +26,52 @@
     </div>
 
     <div class="catalog__tabs" role="tablist" aria-label="Filter plants by category">
-      @for (tab of tabs; track tab.id) {
+      <button
+        type="button"
+        role="tab"
+        class="filter-tab"
+        [class.filter-tab--active]="catalog.activeCategory() === 'all'"
+        [attr.aria-selected]="catalog.activeCategory() === 'all'"
+        (click)="catalog.setCategory('all')"
+      >
+        All Plants
+      </button>
+      @for (cat of catalog.categories(); track cat.id) {
         <button
           type="button"
           role="tab"
           class="filter-tab"
-          [class.filter-tab--active]="catalog.activeCategory() === tab.id"
-          [attr.aria-selected]="catalog.activeCategory() === tab.id"
-          (click)="catalog.setCategory(tab.id)"
+          [class.filter-tab--active]="catalog.activeCategory() === cat.id"
+          [attr.aria-selected]="catalog.activeCategory() === cat.id"
+          (click)="catalog.setCategory(cat.id)"
         >
-          {{ tab.label }}
+          {{ cat.title }}
         </button>
       }
     </div>
+
+    @if (catalog.activeSubcategories().length > 0) {
+      <div class="catalog__subtabs" aria-label="Filter plants by subcategory">
+        <button
+          type="button"
+          class="subfilter-chip"
+          [class.subfilter-chip--active]="catalog.activeSubcategory() === 'all'"
+          (click)="catalog.setSubcategory('all')"
+        >
+          All Subcategories
+        </button>
+        @for (sub of catalog.activeSubcategories(); track sub.id) {
+          <button
+            type="button"
+            class="subfilter-chip"
+            [class.subfilter-chip--active]="catalog.activeSubcategory() === sub.id"
+            (click)="catalog.setSubcategory(sub.id)"
+          >
+            {{ sub.name }}
+          </button>
+        }
+      </div>
+    }
 
     @if (catalog.filteredPlants().length > 0) {
       <div class="catalog__grid">
@@ -51,7 +84,7 @@
       </div>
     } @else {
       <div class="catalog__empty">
-        <p>No matching plants found for "{{ catalog.searchQuery() }}".</p>
+        <p>No matching plants found for your current filter.</p>
         <button type="button" class="btn btn--primary" (click)="resetFilters()">
           Show All Nursery Plants
         </button>

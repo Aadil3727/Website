@@ -6,8 +6,10 @@ export const PLANTS_CATALOG: PlantProduct[] = [
     slug: 'crimson-heritage-rose',
     name: 'Abad Heritage Red Rose',
     botanicalName: 'Rosa × hybrida',
-    category: 'roses-flowers',
-    categoryLabel: 'Roses & Flowers',
+    category: 'outdoor',
+    categoryLabel: 'Outdoor Plants',
+    subcategory: 'roses-flowers',
+    subcategoryLabel: 'Roses & Flowers',
     shortDescription:
       'Deep velvety crimson blooms with rich classic fragrance, grafted onto hardy rootstock for year-round flowering.',
     nurseryNote:
@@ -32,8 +34,10 @@ export const PLANTS_CATALOG: PlantProduct[] = [
     slug: 'monstera-deliciosa',
     name: 'Monstera Deliciosa',
     botanicalName: 'Monstera deliciosa',
-    category: 'indoor-greens',
-    categoryLabel: 'Indoor & Air-Purifying',
+    category: 'indoor',
+    categoryLabel: 'Indoor Plants',
+    subcategory: 'statement-foliage',
+    subcategoryLabel: 'Statement Foliage',
     shortDescription:
       'Lush split-leaf tropical centerpiece grown slowly under filtered shade netting for deep glossy foliage.',
     nurseryNote:
@@ -58,8 +62,10 @@ export const PLANTS_CATALOG: PlantProduct[] = [
     slug: 'peace-lily-blooming',
     name: 'Peace Lily (Spathiphyllum)',
     botanicalName: 'Spathiphyllum wallisii',
-    category: 'indoor-greens',
-    categoryLabel: 'Indoor & Air-Purifying',
+    category: 'indoor',
+    categoryLabel: 'Indoor Plants',
+    subcategory: 'air-purifying',
+    subcategoryLabel: 'Air Purifying',
     shortDescription:
       'Graceful white spathe flowers rising above dark emerald leaves — thrives even in low-light rooms.',
     nurseryNote:
@@ -84,8 +90,10 @@ export const PLANTS_CATALOG: PlantProduct[] = [
     slug: 'grafted-fruit-saplings',
     name: 'Grafted Mango & Lemon Saplings',
     botanicalName: 'Mangifera indica / Citrus × limon',
-    category: 'fruit-saplings',
-    categoryLabel: 'Farm Fruit Saplings',
+    category: 'outdoor',
+    categoryLabel: 'Outdoor Plants',
+    subcategory: 'fruit-saplings',
+    subcategoryLabel: 'Fruit Saplings',
     shortDescription:
       'Healthy field-hardened grafted saplings raised at Abad Nursery & Farm for home orchards and large terrace drums.',
     nurseryNote:
@@ -110,8 +118,10 @@ export const PLANTS_CATALOG: PlantProduct[] = [
     slug: 'variegated-snake-plant',
     name: 'Variegated Snake Plant',
     botanicalName: 'Dracaena trifasciata Laurentii',
-    category: 'indoor-greens',
-    categoryLabel: 'Indoor & Air-Purifying',
+    category: 'indoor',
+    categoryLabel: 'Indoor Plants',
+    subcategory: 'low-light',
+    subcategoryLabel: 'Low Light',
     shortDescription:
       'Architectural gold-edged upright blades — practically indestructible and ideal for busy households.',
     nurseryNote:
@@ -136,12 +146,13 @@ export const PLANTS_CATALOG: PlantProduct[] = [
     slug: 'tropical-hibiscus-shrub',
     name: 'Coral & Crimson Hibiscus',
     botanicalName: 'Hibiscus rosa-sinensis',
-    category: 'roses-flowers',
-    categoryLabel: 'Roses & Flowers',
+    category: 'outdoor',
+    categoryLabel: 'Outdoor Plants',
+    subcategory: 'roses-flowers',
+    subcategoryLabel: 'Roses & Flowers',
     shortDescription:
       'Large tropical trumpet blooms in coral, peach, and classic red with glossy dark green foliage.',
-    nurseryNote:
-      'Bud-loaded pots refreshed weekly from our flowering polyhouse.',
+    nurseryNote: 'Bud-loaded pots refreshed weekly from our flowering polyhouse.',
     image: 'assets/plants/tropical-hibiscus.jpg',
     availability: 'Seasonal Bloom',
     featured: false,
@@ -164,6 +175,8 @@ export const PLANTS_CATALOG: PlantProduct[] = [
     botanicalName: 'Echeveria / Crassula / Ficus microcarpa',
     category: 'succulents-bonsai',
     categoryLabel: 'Succulents & Bonsai',
+    subcategory: 'bonsai',
+    subcategoryLabel: 'Bonsai',
     shortDescription:
       'Hand-selected pastel rosette succulents, lucky jade plants, and sculpted ficus bonsai in breathable terracotta.',
     nurseryNote:
@@ -188,8 +201,10 @@ export const PLANTS_CATALOG: PlantProduct[] = [
     slug: 'bougainvillea-arch-climber',
     name: 'Magenta Bougainvillea & Jasmine',
     botanicalName: 'Bougainvillea glabra',
-    category: 'roses-flowers',
-    categoryLabel: 'Roses & Flowers',
+    category: 'outdoor',
+    categoryLabel: 'Outdoor Plants',
+    subcategory: 'climbers-hedges',
+    subcategoryLabel: 'Climbers & Hedges',
     shortDescription:
       'Drought-hardy vibrant flowering climbers trained for garden arches, boundary walls, and sunny pergolas.',
     nurseryNote:
@@ -215,7 +230,9 @@ export const PLANTS_CATALOG: PlantProduct[] = [
     name: 'Abad Organic Potting Mix & Repotting',
     botanicalName: 'Vermicompost + Coco Peat + Neem Cake',
     category: 'soil-care',
-    categoryLabel: 'Soil & Care',
+    categoryLabel: 'Soil, Pots & Care',
+    subcategory: 'organic-soil',
+    subcategoryLabel: 'Organic Soil Mix',
     shortDescription:
       'Our custom nursery soil blend crafted in-house for strong root aeration, balanced moisture, and pest protection.',
     nurseryNote:

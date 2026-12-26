@@ -1,11 +1,12 @@
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { SITE_CONFIG } from '../../config/site.config';
 import { IconComponent } from '../../shared/icon/icon.component';
 
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [IconComponent],
+  imports: [RouterLink, IconComponent],
   templateUrl: './footer.component.html',
   styleUrl: './footer.component.scss',
 })

@@ -6,6 +6,7 @@
     "sync-gallery": "node scripts/sync-gallery.mjs",
     "prestart": "node scripts/sync-gallery.mjs",
     "start": "ng serve",
+    "api": "npm --prefix backend run dev",
     "prebuild": "node scripts/sync-gallery.mjs",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",

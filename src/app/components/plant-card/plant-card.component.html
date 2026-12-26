@@ -6,7 +6,9 @@
 
   <div class="plant-card__content">
     <div class="plant-card__top">
-      <span class="plant-card__category">{{ plant.categoryLabel }}</span>
+      <span class="plant-card__category">
+        {{ plant.categoryLabel }}@if (plant.subcategoryLabel) { • {{ plant.subcategoryLabel }}}
+      </span>
       <span class="plant-card__botanical">{{ plant.botanicalName }}</span>
     </div>
 
